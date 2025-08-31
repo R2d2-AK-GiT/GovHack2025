@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gambling Risk Indicator (GRI)</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+      background: white;
+      min-height: 100vh;
+    }
+    
+    .header {
+      margin-bottom: 30px;
+    }
+    
+    .header h1 {
+      font-size: 32px;
+      font-weight: bold;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+    
+    .main-content {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+    
+    .controls-panel {
+      background: #f8f9fa;
+      padding: 25px;
+      border-radius: 8px;
+      border: 1px solid #e9ecef;
+      height: fit-content;
+    }
+    
+    .control-section {
+      margin-bottom: 25px;
+    }
+    
+    .control-section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #495057;
+    }
+    
+    .dataset-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 8px;
+      background: white;
+      border-radius: 4px;
+      border: 1px solid #dee2e6;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .dataset-item:hover {
+      background: #e3f2fd;
+      border-color: #2196f3;
+    }
+    
+    .dataset-item.selected {
+      background: #e8f5e8;
+      border-color: #4caf50;
+    }
+    
+    .dataset-checkbox {
+      margin-right: 10px;
+      width: 16px;
+      height: 16px;
+    }
+    
+    .dataset-label {
+      font-size: 14px;
+      color: #495057;
+    }
+    
+    .map-container {
+      position: relative;
+      height: 600px;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    #map {
+      height: 100%;
+      width: 100%;
+    }
+    
+    .legend {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.95);
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      z-index: 1000;
+      min-width: 150px;
+    }
+    
+    .legend h4 {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+      color: #333;
+    }
+    
+    .legend-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    
+    .legend-color {
+      width: 20px;
+      height: 16px;
+      margin-right: 8px;
+      border: 1px solid #666;
+    }
+    
+    .legend-label {
+      font-size: 12px;
+      font-weight: 500;
+    }
+    
+    .data-table {
+      background: white;
+      border-radius: 8px;
+      border: 1px solid #dee2e6;
+      overflow: hidden;
+    }
+    
+    .data-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .data-table th {
+      background: #f8f9fa;
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+      color: #495057;
+      border-bottom: 2px solid #dee2e6;
+    }
+    
+    .data-table td {
+      padding: 12px;
+      border-bottom: 1px solid #f1f3f4;
+    }
+    
+    .data-table tr:hover {
+      background: #f8f9fa;
+    }
+    
+    .data-table tr:nth-child(odd) {
+      background: #fafbfc;
+    }
+    
+    .risk-very-high { background: #ffebee !important; }
+    .risk-high { background: #fff3e0 !important; }
+    .risk-medium { background: #fff9c4 !important; }
+    .risk-low { background: #e8f5e8 !important; }
+    .risk-very-low { background: #e3f2fd !important; }
+    
+    .trend-up { color: #d32f2f; }
+    .trend-down { color: #388e3c; }
+    .trend-stable { color: #757575; }
+    
+    .calculate-btn {
+      background: #2196f3;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      transition: background 0.2s;
+    }
+    
+    .calculate-btn:hover {
+      background: #1976d2;
+    }
+    
+    .calculate-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    
+    .status-message {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    
+    .status-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .status-error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .status-info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+    
+    .file-loader {
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #e9ecef;
+      border-radius: 6px;
+    }
+    
+    .file-input {
+      margin-bottom: 10px;
+    }
+    
+    .file-input label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    
+    .file-input input {
+      width: 100%;
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Gambling Risk Indicator (GRI)</h1>
+    </div>
+    
+    <div class="main-content">
+      <div class="controls-panel">
+        <div class="file-loader">
+          <h3 style="margin-bottom: 10px;">Load Data Files</h3>
+          <div class="file-input">
+            <label>Risk GeoJSON:</label>
+            <input type="file" id="geojson-file" accept=".geojson,.json" onchange="loadGeoJSONFile(event)">
+          </div>
+          <div class="file-input">
+            <label>Summary CSV:</label>
+            <input type="file" id="csv-file" accept=".csv" onchange="loadCSVFile(event)">
+          </div>
+        </div>
+        
+        <div class="control-section">
+          <h3>Risk Indicators</h3>
+          <p style="font-size: 12px; color: #6c757d; margin-bottom: 15px;">Select Causal Datasets</p>
+          
+          <div class="dataset-item selected" data-dataset="expenditure_per_capita">
+            <input type="checkbox" class="dataset-checkbox" checked>
+            <span class="dataset-label">Gaming Expenditure per Capita</span>
+          </div>
+          
+          <div class="dataset-item selected" data-dataset="venue_density">
+            <input type="checkbox" class="dataset-checkbox" checked>
+            <span class="dataset-label">Venue Density Analysis</span>
+          </div>
+          
+          <div class="dataset-item" data-dataset="population_growth">
+            <input type="checkbox" class="dataset-checkbox">
+            <span class="dataset-label">Population Growth Rate</span>
+          </div>
+          
+          <div class="dataset-item selected" data-dataset="expenditure_growth">
+            <input type="checkbox" class="dataset-checkbox" checked>
+            <span class="dataset-label">Expenditure Growth Rate</span>
+          </div>
+          
+          <div class="dataset-item selected" data-dataset="seifa_inverse">
+            <input type="checkbox" class="dataset-checkbox" checked>
+            <span class="dataset-label">Socioeconomic Index (SEIFA)</span>
+          </div>
+          
+          <div class="dataset-item" data-dataset="employment">
+            <input type="checkbox" class="dataset-checkbox">
+            <span class="dataset-label">Employment Statistics</span>
+          </div>
+        </div>
+        
+        <div class="control-section">
+          <h3>Correction Factors</h3>
+          
+          <div class="dataset-item" data-dataset="population_density">
+            <input type="checkbox" class="dataset-checkbox">
+            <span class="dataset-label">Population Density Adjustment</span>
+          </div>
+          
+          <div class="dataset-item" data-dataset="tourism">
+            <input type="checkbox" class="dataset-checkbox">
+            <span class="dataset-label">Tourism Activity Correction</span>
+          </div>
+        </div>
+        
+        <button class="calculate-btn" onclick="recalculateRisk()" id="calculate-btn">
+          Recalculate Risk Index
+        </button>
+        
+        <div id="status-message"></div>
+      </div>
+      
+      <div class="map-container">
+        <div id="map"></div>
+        
+        <div class="legend">
+          <h4>Risk Level</h4>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #4575b4;"></div>
+            <span class="legend-label">Very Low</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #91d1c2;"></div>
+            <span class="legend-label">Low</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #fee08b;"></div>
+            <span class="legend-label">Med</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #fc8d59;"></div>
+            <span class="legend-label">High</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #d73027;"></div>
+            <span class="legend-label">Very High</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="data-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Location</th>
+            <th>Risk</th>
+            <th>Trend</th>
+            <th>Insights</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="risk-table-body">
+          <tr>
+            <td colspan="6" style="text-align: center; color: #666; padding: 20px;">
+              Load data files to view risk analysis
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+  <script>
+    // Global variables
+    let map;
+    let geojsonLayer;
+    let currentGeoJSONData = null;
+    let currentTableData = null;
+    let riskWeights = {
+      expenditure_per_capita: 0.35,
+      venue_density: 0.25,
+      seifa_inverse: 0.25,
+      expenditure_growth: 0.15
+    };
+    
+    // Initialize the map
+    function initializeMap() {
+      map = L.map('map').setView([-37.4713, 144.7852], 7);
+
+      // Add OpenStreetMap tiles
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+      
+      // Load sample data initially
+      loadSampleData();
+    }
+
+    // Color mapping function
+    function getRiskColor(riskLevel) {
+      const colors = {
+        'Very High': '#d73027',
+        'High': '#fc8d59',
+        'Medium': '#fee08b',
+        'Low': '#91d1c2',
+        'Very Low': '#4575b4'
+      };
+      return colors[riskLevel] || '#cccccc';
+    }
+
+    // Style function for polygons
+    function style(feature) {
+      return {
+        fillColor: getRiskColor(feature.properties.risk_level),
+        weight: 1.5,
+        opacity: 0.8,
+        color: '#666',
+        fillOpacity: 0.7
+      };
+    }
+
+    // Highlight feature on hover
+    function highlightFeature(e) {
+      const layer = e.target;
+      layer.setStyle({
+        weight: 3,
+        color: '#333',
+        fillOpacity: 0.9
+      });
+      layer.bringToFront();
+    }
+
+    // Reset highlight
+    function resetHighlight(e) {
+      if (geojsonLayer) {
+        geojsonLayer.resetStyle(e.target);
+      }
+    }
+
+    // Add event listeners to each feature
+    function onEachFeature(feature, layer) {
+      layer.on({
+        mouseover: highlightFeature,
+        mouseout: resetHighlight
+      });
+      
+      // Bind popup with detailed info
+      const props = feature.properties;
+      layer.bindPopup(`
+        <div style="font-size: 14px; max-width: 250px;">
+          <strong>${props.lga_name}</strong><br>
+          <strong>Risk Level: ${props.risk_level}</strong><br>
+          Risk Score: ${props.risk_score}/10<br>
+          Expenditure/Capita: $${(props.expenditure_per_capita || 0).toLocaleString()}<br>
+          Total Expenditure: $${(props.expenditure || 0).toLocaleString()}<br>
+          Population: ${(props.population || 0).toLocaleString()}<br>
+          Venue Density: ${props.venue_density || 0}/10k people<br>
+          SEIFA Index: ${props.seifa_score || 'N/A'}<br>
+          Growth Rate: ${props.expenditure_growth || 0}%<br>
+          <em>${props.insights || 'No insights available'}</em>
+        </div>
+      `);
+    }
+
+    // Load GeoJSON file
+    function loadGeoJSONFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const geojsonData = JSON.parse(e.target.result);
+          currentGeoJSONData = geojsonData;
+          updateMap(geojsonData);
+          showStatus(`Loaded ${geojsonData.features.length} LGA boundaries`, 'success');
+        } catch (error) {
+          showStatus('Error parsing GeoJSON file: ' + error.message, 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Load CSV file
+    function loadCSVFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const csvData = Papa.parse(e.target.result, {
+            header: true,
+            dynamicTyping: true,
+            skipEmptyLines: true
+          });
+          
+          if (csvData.errors.length > 0) {
+            throw new Error('CSV parsing errors: ' + csvData.errors.map(e => e.message).join(', '));
+          }
+          
+          currentTableData = csvData.data;
+          updateTable(csvData.data);
+          showStatus(`Loaded ${csvData.data.length} risk records`, 'success');
+        } catch (error) {
+          showStatus('Error parsing CSV file: ' + error.message, 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Update map with new data
+    function updateMap(geojsonData) {
+      // Remove existing layer
+      if (geojsonLayer) {
+        map.removeLayer(geojsonLayer);
+      }
+      
+      // Add new layer
+      geojsonLayer = L.geoJSON(geojsonData, {
+        style: style,
+        onEachFeature: onEachFeature
+      }).addTo(map);
+      
+      // Fit map to bounds
+      if (geojsonLayer.getBounds().isValid()) {
+        map.fitBounds(geojsonLayer.getBounds());
+      }
+    }
+
+    // Update data table
+    function updateTable(tableData) {
+      const tbody = document.getElementById('risk-table-body');
+      tbody.innerHTML = '';
+      
+      // Sort by rank if available, otherwise by risk score
+      const sortedData = tableData.sort((a, b) => {
+        if (a.Rank && b.Rank) return a.Rank - b.Rank;
+        if (a.risk_score && b.risk_score) return b.risk_score - a.risk_score;
+        return 0;
+      });
+      
+      sortedData.slice(0, 10).forEach((row, index) => {
+        const tr = document.createElement('tr');
+        
+        // Determine risk class for styling
+        const riskText = row.Risk || `${row.risk_score || 0} - ${row.risk_level || 'Unknown'}`;
+        const riskLevel = row.risk_level || (row.Risk ? row.Risk.split(' - ')[1] : 'Unknown');
+        
+        let riskClass = 'risk-low';
+        if (riskLevel.includes('Very High')) riskClass = 'risk-very-high';
+        else if (riskLevel.includes('High')) riskClass = 'risk-high';
+        else if (riskLevel.includes('Med')) riskClass = 'risk-medium';
+        else if (riskLevel.includes('Very Low')) riskClass = 'risk-very-low';
+        
+        tr.className = riskClass;
+        
+        // Determine trend styling
+        const trend = row.Trend || row.trend || 'stable';
+        const trendClass = trend === 'up' ? 'trend-up' : 
+                          trend === 'down' ? 'trend-down' : 'trend-stable';
+        const trendSymbol = trend === 'up' ? '↗' : 
+                           trend === 'down' ? '↘' : '→';
+        
+        const rank = row.Rank || (index + 1);
+        const location = row.Location || row.lga_name || 'Unknown';
+        const insights = row.Insights || row.insights || 'No insights available';
+        
+        tr.innerHTML = `
+          <td>${rank}</td>
+          <td>${location}</td>
+          <td>${riskText}</td>
+          <td class="${trendClass}">${trendSymbol}</td>
+          <td>${insights}</td>
+          <td><button style="padding: 4px 8px; border: 1px solid #ccc; background: white; border-radius: 3px;" onclick="viewDetails('${location}')">View</button></td>
+        `;
+        
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Recalculate risk based on selected datasets
+    function recalculateRisk() {
+      if (!currentGeoJSONData) {
+        showStatus('Please load GeoJSON data first', 'error');
+        return;
+      }
+      
+      const btn = document.getElementById('calculate-btn');
+      btn.disabled = true;
+      btn.textContent = 'Calculating...';
+      
+      // Get selected datasets
+      const selectedDatasets = [];
+      document.querySelectorAll('.dataset-checkbox:checked').forEach(cb => {
+        const item = cb.closest('.dataset-item');
+        selectedDatasets.push(item.dataset.dataset);
+      });
+      
+      if (selectedDatasets.length === 0) {
+        showStatus('Please select at least one dataset', 'error');
+        btn.disabled = false;
+        btn.textContent = 'Recalculate Risk Index';
+        return;
+      }
+      
+      try {
+        showStatus('Recalculating risk scores...', 'info');
+        
+        // Recalculate risk scores for each feature
+        const updatedGeoJSON = JSON.parse(JSON.stringify(currentGeoJSONData));
+        const updatedTableData = [];
+        
+        updatedGeoJSON.features.forEach((feature, index) => {
+          const props = feature.properties;
+          
+          // Calculate new composite risk score based on selected datasets
+          let newScore = 0;
+          let totalWeight = 0;
+          
+          selectedDatasets.forEach(dataset => {
+            if (riskWeights[dataset]) {
+              const weight = riskWeights[dataset];
+              let componentScore = 0;
+              
+              switch(dataset) {
+                case 'expenditure_per_capita':
+                  componentScore = Math.min(100, (props.expenditure_per_capita / 1000) * 100);
+                  break;
+                case 'venue_density':
+                  componentScore = Math.min(100, (props.venue_density / 15) * 100);
+                  break;
+                case 'seifa_inverse':
+                  componentScore = Math.max(0, 100 - ((props.seifa_score - 800) / 400) * 100);
+                  break;
+                case 'expenditure_growth':
+                  componentScore = Math.max(0, Math.min(100, (props.expenditure_growth / 20) * 100));
+                  break;
+                default:
+                  componentScore = 50; // Default moderate score
+              }
+              
+              newScore += componentScore * weight;
+              totalWeight += weight;
+            }
+          });
+          
+          // Normalize by actual weight used
+          if (totalWeight > 0) {
+            newScore = newScore / totalWeight;
+          }
+          
+          // Convert to 1-10 scale and determine risk level
+          const finalScore = Math.max(1, Math.min(10, newScore / 10));
+          const riskLevel = getRiskLevel(newScore);
+          
+          // Update feature properties
+          feature.properties.risk_score = Math.round(finalScore * 10) / 10;
+          feature.properties.risk_level = riskLevel;
+          
+          // Add to table data
+          updatedTableData.push({
+            Rank: index + 1,
+            Location: props.lga_name,
+            Risk: `${finalScore.toFixed(1)} - ${riskLevel}`,
+            Trend: props.expenditure_growth > 5 ? 'up' : props.expenditure_growth < -5 ? 'down' : 'stable',
+            Insights: props.insights,
+            risk_score: finalScore,
+            risk_level: riskLevel
+          });
+        });
+        
+        // Sort table data by risk score
+        updatedTableData.sort((a, b) => b.risk_score - a.risk_score);
+        updatedTableData.forEach((row, index) => row.Rank = index + 1);
+        
+        // Update displays
+        updateMap(updatedGeoJSON);
+        updateTable(updatedTableData);
+        
+        showStatus(`Risk recalculated using: ${selectedDatasets.join(', ')}`, 'success');
+        
+      } catch (error) {
+        console.error('Error recalculating risk:', error);
+        showStatus('Error recalculating risk: ' + error.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Recalculate Risk Index';
+      }
+    }
+
+    // Convert numeric score to risk level
+    function getRiskLevel(score) {
+      if (score >= 80) return 'Very High';
+      if (score >= 60) return 'High';
+      if (score >= 40) return 'Medium';
+      if (score >= 20) return 'Low';
+      return 'Very Low';
+    }
+
+    // Dataset selection functionality
+    function setupDatasetSelection() {
+      document.querySelectorAll('.dataset-item').forEach(item => {
+        item.addEventListener('click', function() {
+          const checkbox = this.querySelector('.dataset-checkbox');
+          checkbox.checked = !checkbox.checked;
+          
+          if (checkbox.checked) {
+            this.classList.add('selected');
+          } else {
+            this.classList.remove('selected');
+          }
+        });
+      });
+    }
+
+    // Show status message
+    function showStatus(message, type) {
+      const statusDiv = document.getElementById('status-message');
+      statusDiv.className = `status-message status-${type}`;
+      statusDiv.textContent = message;
+      
+      // Auto-hide success messages after 3 seconds
+      if (type === 'success') {
+        setTimeout(() => {
+          statusDiv.textContent = '';
+          statusDiv.className = 'status-message';
+        }, 3000);
+      }
+    }
+
+    // View details function
+    function viewDetails(location) {
+      // Find the feature data for this location
+      const feature = currentGeoJSONData?.features.find(f => f.properties.lga_name === location);
+      
+      if (feature) {
+        const props = feature.properties;
+        const details = `
+Detailed Analysis: ${location}
+
+Risk Score: ${props.risk_score}/10 (${props.risk_level})
+
+Risk Components:
+• Expenditure per Capita: ${(props.expenditure_per_capita || 0).toLocaleString()}
+• Venue Density: ${props.venue_density || 0} venues per 10k people
+• SEIFA Score: ${props.seifa_score || 'N/A'} (socioeconomic advantage)
+• Expenditure Growth: ${props.expenditure_growth || 0}%
+
+Demographics:
+• Population: ${(props.population || 0).toLocaleString()}
+• Total Gaming Expenditure: ${(props.expenditure || 0).toLocaleString()}
+
+Key Insights: ${props.insights || 'No specific insights available'}
+
+Recommendations:
+${props.risk_level === 'Very High' || props.risk_level === 'High' ? 
+  '• Increased monitoring and intervention programs\n• Community awareness campaigns\n• Support service expansion' :
+  '• Continue monitoring trends\n• Maintain current policy settings'}
+        `;
+        
+        alert(details);
+      } else {
+        alert(`Detailed analysis for ${location} - data not found`);
+      }
+    }
+
+    // Auto-load files if they exist in the same directory
+    
+    // autoLoadFiles() removed due to incomplete code.
+</script>
+</body>
+</html> = row.Rank || (index + 1);
+        const location = row.Location || row.lga_name || 'Unknown';
+        const insights = row.Insights || row.insights || 'No insights available';
+        
+        tr.innerHTML = `
+          <td>${rank}</td>
+          <td>${location}</td>
+          <td>${riskText}</td>
+          <td class="${trendClass}">${trendSymbol}</td>
+          <td>${insights}</td>
+          <td><button style="padding: 4px 8px; border: 1px solid #ccc; background: white; border-radius: 3px;" onclick="viewDetails('${location}')">View</button></td>
+        `;
+        
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Load sample data as fallback
+    function loadSampleData() {
+      const sampleGeoJSON = {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "lga_name": "Melbourne",
+              "risk_level": "High",
+              "risk_score": 7.2,
+              "expenditure_per_capita": 890,
+              "expenditure": 2500000,
+              "population": 169961,
+              "venue_density": 12.5,
+              "seifa_score": 890,
+              "expenditure_growth": 15.5,
+              "insights": "High expenditure, rapid growth"
+            },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [[
+                [144.946, -37.800], [144.976, -37.800], 
+                [144.976, -37.820], [144.946, -37.820], 
+                [144.946, -37.800]
+              ]]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "lga_name": "Frankston",
+              "risk_level": "High",
+              "risk_score": 6.8,
+              "expenditure_per_capita": 650,
+              "expenditure": 1800000,
+              "population": 141845,
+              "venue_density": 8.2,
+              "seifa_score": 920,
+              "expenditure_growth": 8.3,
+              "insights": "Consistent high expenditure"
+            },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [[
+                [145.080, -38.100], [145.150, -38.100], 
+                [145.150, -38.180], [145.080, -38.180], 
+                [145.080, -38.100]
+              ]]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "lga_name": "Greater Dandenong",
+              "risk_level": "High",
+              "risk_score": 6.5,
+              "expenditure_per_capita": 720,
+              "expenditure": 2100000,
+              "population": 166094,
+              "venue_density": 9.8,
+              "seifa_score": 890,
+              "expenditure_growth": 12.1,
+              "insights": "Increasing venue density"
+            },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [[
+                [145.120, -37.920], [145.200, -37.920], 
+                [145.200, -38.000], [145.120, -38.000], 
+                [145.120, -37.920]
+              ]]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "lga_name": "Casey",
+              "risk_level": "Medium",
+              "risk_score": 5.2,
+              "expenditure_per_capita": 480,
+              "expenditure": 1200000,
+              "population": 340419,
+              "venue_density": 5.5,
+              "seifa_score": 1010,
+              "expenditure_growth": 18.7,
+              "insights": "Population growth offsetting risk"
+            },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [[
+                [145.200, -38.000], [145.300, -38.000], 
+                [145.300, -38.100], [145.200, -38.100], 
+                [145.200, -38.000]
+              ]]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "lga_name": "Boroondara",
+              "risk_level": "Low",
+              "risk_score": 3.8,
+              "expenditure_per_capita": 320,
+              "expenditure": 800000,
+              "population": 180762,
+              "venue_density": 3.2,
+              "seifa_score": 1220,
+              "expenditure_growth": -2.1,
+              "insights": "High SEIFA, declining expenditure"
+            },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [[
+                [145.020, -37.780], [145.080, -37.780], 
+                [145.080, -37.820], [145.020, -37.820], 
+                [145.020, -37.780]
+              ]]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "lga_name": "Bayside",
+              "risk_level": "Very Low",
+              "risk_score": 2.9,
+              "expenditure_per_capita": 280,
+              "expenditure": 450000,
+              "population": 105718,
+              "venue_density": 2.1,
+              "seifa_score": 1150,
+              "expenditure_growth": -5.3,
+              "insights": "Stable, low-risk area"
+            },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [[
+                [145.020, -37.860], [145.080, -37.860], 
+                [145.080, -37.920], [145.020, -37.920], 
+                [145.020, -37.860]
+              ]]
+            }
+          }
+        ]
+      };
+
+      const sampleTable = [
+        {Rank: 1, Location: 'Melbourne', Risk: '7.2 - High', Trend: 'up', Insights: 'High expenditure, rapid growth'},
+        {Rank: 2, Location: 'Frankston', Risk: '6.8 - High', Trend: 'up', Insights: 'Consistent high expenditure'},
+        {Rank: 3, Location: 'Greater Dandenong', Risk: '6.5 - High', Trend: 'up', Insights: 'Increasing venue density'},
+        {Rank: 4, Location: 'Casey', Risk: '5.2 - Medium', Trend: 'up', Insights: 'Population growth offsetting risk'},
+        {Rank: 5, Location: 'Boroondara', Risk: '3.8 - Low', Trend: 'down', Insights: 'High SEIFA, declining expenditure'},
+        {Rank: 6, Location: 'Bayside', Risk: '2.9 - Very Low', Trend: 'down', Insights: 'Stable, low-risk area'}
+      ];
+      
+      currentGeoJSONData = sampleGeoJSON;
+      currentTableData = sampleTable;
+      
+      updateMap(sampleGeoJSON);
+      updateTable(sampleTable);
+      showStatus('Using sample data - load your files above', 'info');
+    }
+
+    // Update map with new data
+    function updateMap(geojsonData) {
+      // Remove existing layer
+      if (geojsonLayer) {
+        map.removeLayer(geojsonLayer);
+      }
+      
+      // Add new layer
+      geojsonLayer = L.geoJSON(geojsonData, {
+        style: style,
+        onEachFeature: onEachFeature
+      }).addTo(map);
+      
+      // Fit map to bounds
+      if (geojsonLayer.getBounds().isValid()) {
+        map.fitBounds(geojsonLayer.getBounds());
+      }
+    }
+
+    // Update data table
+    function updateTable(tableData) {
+      const tbody = document.getElementById('risk-table-body');
+      tbody.innerHTML = '';
+      
+      if (!tableData || tableData.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #666; padding: 20px;">No data available</td></tr>';
+        return;
+      }
+      
+      // Sort by rank if available, otherwise by risk score
+      const sortedData = [...tableData].sort((a, b) => {
+        if (a.Rank && b.Rank) return a.Rank - b.Rank;
+        if (a.risk_score && b.risk_score) return b.risk_score - a.risk_score;
+        return 0;
+      });
+      
+      sortedData.slice(0, 10).forEach((row, index) => {
+        const tr = document.createElement('tr');
+        
+        // Determine risk class for styling
+        const riskText = row.Risk || `${(row.risk_score || 0).toFixed(1)} - ${row.risk_level || 'Unknown'}`;
+        const riskLevel = row.risk_level || (row.Risk ? row.Risk.split(' - ')[1] : 'Unknown');
+        
+        let riskClass = 'risk-low';
+        if (riskLevel.includes('Very High')) riskClass = 'risk-very-high';
+        else if (riskLevel.includes('High')) riskClass = 'risk-high';
+        else if (riskLevel.includes('Med')) riskClass = 'risk-medium';
+        else if (riskLevel.includes('Very Low')) riskClass = 'risk-very-low';
+        
+        tr.className = riskClass;
+        
+        // Determine trend styling
+        const trend = row.Trend || row.trend || 'stable';
+        const trendClass = trend === 'up' ? 'trend-up' : 
+                          trend === 'down' ? 'trend-down' : 'trend-stable';
+        const trendSymbol = trend === 'up' ? '↗' : 
+                           trend === 'down' ? '↘' : '→';
+        
+        const rank

@@ -1,0 +1,29 @@
+Rank,Location,Risk,Trend,Insights,Expenditure_Per_Capita,Venue_Density,SEIFA_Score,Growth_Rate
+1,Nillumbik,8.1 - Very High,stable,High per-capita spending; High venue concentration,107.07867228500787,5.999999999999999,903,0.0
+2,Bayside,6.7 - High,stable,High per-capita spending; High venue concentration,98.67438549104301,6.625,1084,0.0
+3,Whittlesea,6.1 - High,stable,High per-capita spending; High venue concentration,63.05271137951684,4.104715862446411,964,0.0
+4,Darebin,4.5 - Medium,stable,Lower socioeconomic area,33.19480293338375,2.560004964858114,928,0.0
+5,Ballarat,4.2 - Medium,stable,Lower socioeconomic area,22.814050632000836,2.0596756697378718,879,0.0
+6,Frankston,3.6 - Low,stable,Lower socioeconomic area,15.236868386253043,1.269010271518433,866,0.0
+7,Mornington Peninsula,3.5 - Low,stable,Lower socioeconomic area,13.583844647697127,0.9951223210675293,851,0.0
+8,Greater Dandenong,3.5 - Low,stable,Lower socioeconomic area,20.805771788354125,1.2739803496299245,910,0.0
+9,Latrobe,3.2 - Low,stable,Stable risk profile,23.15295851676226,1.7903444869737004,990,0.0
+10,Casey,3.2 - Low,stable,Lower socioeconomic area,18.429713811269504,1.1205582793741424,933,0.0
+11,Bendigo,3.1 - Low,stable,Stable risk profile,19.261254523072655,1.5899491216281079,971,0.0
+12,Greater Geelong,3.1 - Low,stable,Stable risk profile,18.654740434325333,1.284410525627493,952,0.0
+13,Mitchell,3.0 - Low,stable,Lower socioeconomic area,10.454830900503298,0.6485486608880041,886,0.0
+14,Banyule,2.9 - Low,stable,Lower socioeconomic area,12.663833185464542,1.092473052331376,931,0.0
+15,Mildura,2.7 - Low,stable,Stable risk profile,17.472854367961325,1.3642241123646155,1003,0.0
+16,Yarra,2.4 - Low,stable,Stable risk profile,15.201424688017259,1.0496047149035947,1009,0.0
+17,Melbourne,2.4 - Low,stable,Stable risk profile,15.080249934325744,1.436565908608524,1039,0.0
+18,Whitehorse,2.3 - Low,stable,Stable risk profile,21.604967954450647,1.6019772976931526,1091,0.0
+19,Kingston,2.2 - Low,stable,Stable risk profile,13.826727069027543,1.4869017473348412,1052,0.0
+20,Port Phillip,2.0 - Low,stable,Stable risk profile,13.86189210155282,0.798325893615431,1038,0.0
+21,Cardinia,2.0 - Very Low,stable,Stable risk profile,17.474685439684443,0.9566915626402047,1074,0.0
+22,Wellington,2.0 - Very Low,stable,Stable risk profile,14.426634363173418,1.065213917780703,1065,0.0
+23,Surf Coast,1.8 - Very Low,stable,Stable risk profile,12.232235074194588,0.9593683128776497,1064,0.0
+24,Monash,1.8 - Very Low,stable,Stable risk profile,15.110595696717311,0.808653236553714,1076,0.0
+25,Manningham,1.7 - Very Low,stable,Stable risk profile,8.542708604316582,0.723611441330618,1050,0.0
+26,Stonnington,1.5 - Very Low,stable,Stable risk profile,8.669677123953278,0.8580349743426615,1090,0.0
+27,Glen Eira,1.0 - Very Low,stable,High socioeconomic area,7.411263664895206,0.6871592835219205,1149,0.0
+28,Boroondara,1.0 - Very Low,stable,High socioeconomic area,10.398227756178144,0.7233966012090499,1183,0.0

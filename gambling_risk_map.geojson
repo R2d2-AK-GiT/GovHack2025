@@ -1,0 +1,1209 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Melbourne",
+        "risk_score": 2.4,
+        "risk_level": "Low",
+        "expenditure": 2913036,
+        "expenditure_per_capita": 15,
+        "venue_density": 1.4,
+        "seifa_score": 1039,
+        "population": 193169,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Stable risk profile"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              144.9631,
+              -37.8136
+            ],
+            [
+              145.0631,
+              -37.8136
+            ],
+            [
+              145.0631,
+              -37.6936
+            ],
+            [
+              144.9631,
+              -37.6936
+            ],
+            [
+              144.9631,
+              -37.8136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Yarra",
+        "risk_score": 2.4,
+        "risk_level": "Low",
+        "expenditure": 1918997,
+        "expenditure_per_capita": 15,
+        "venue_density": 1.0,
+        "seifa_score": 1009,
+        "population": 126238,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Stable risk profile"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.0831,
+              -37.8136
+            ],
+            [
+              145.1831,
+              -37.8136
+            ],
+            [
+              145.1831,
+              -37.6936
+            ],
+            [
+              145.0831,
+              -37.6936
+            ],
+            [
+              145.0831,
+              -37.8136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Port Phillip",
+        "risk_score": 2.0,
+        "risk_level": "Low",
+        "expenditure": 2040234,
+        "expenditure_per_capita": 14,
+        "venue_density": 0.8,
+        "seifa_score": 1038,
+        "population": 147183,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Stable risk profile"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.2031,
+              -37.8136
+            ],
+            [
+              145.3031,
+              -37.8136
+            ],
+            [
+              145.3031,
+              -37.6936
+            ],
+            [
+              145.2031,
+              -37.6936
+            ],
+            [
+              145.2031,
+              -37.8136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Stonnington",
+        "risk_score": 1.5,
+        "risk_level": "Very Low",
+        "expenditure": 1035670,
+        "expenditure_per_capita": 9,
+        "venue_density": 0.9,
+        "seifa_score": 1090,
+        "population": 119459,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Stable risk profile"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.3231,
+              -37.8136
+            ],
+            [
+              145.4231,
+              -37.8136
+            ],
+            [
+              145.4231,
+              -37.6936
+            ],
+            [
+              145.3231,
+              -37.6936
+            ],
+            [
+              145.3231,
+              -37.8136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Glen Eira",
+        "risk_score": 1.0,
+        "risk_level": "Very Low",
+        "expenditure": 970682,
+        "expenditure_per_capita": 7,
+        "venue_density": 0.7,
+        "seifa_score": 1149,
+        "population": 130974,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "High socioeconomic area"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.4431,
+              -37.8136
+            ],
+            [
+              145.54309999999998,
+              -37.8136
+            ],
+            [
+              145.54309999999998,
+              -37.6936
+            ],
+            [
+              145.4431,
+              -37.6936
+            ],
+            [
+              145.4431,
+              -37.8136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Bayside",
+        "risk_score": 6.7,
+        "risk_level": "High",
+        "expenditure": 1973487,
+        "expenditure_per_capita": 99,
+        "venue_density": 6.6,
+        "seifa_score": 1084,
+        "population": 20000,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "High per-capita spending; High venue concentration"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.5631,
+              -37.8136
+            ],
+            [
+              145.6631,
+              -37.8136
+            ],
+            [
+              145.6631,
+              -37.6936
+            ],
+            [
+              145.5631,
+              -37.6936
+            ],
+            [
+              145.5631,
+              -37.8136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Kingston",
+        "risk_score": 2.2,
+        "risk_level": "Low",
+        "expenditure": 1534338,
+        "expenditure_per_capita": 14,
+        "venue_density": 1.5,
+        "seifa_score": 1052,
+        "population": 110969,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Stable risk profile"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.6831,
+              -37.8136
+            ],
+            [
+              145.7831,
+              -37.8136
+            ],
+            [
+              145.7831,
+              -37.6936
+            ],
+            [
+              145.6831,
+              -37.6936
+            ],
+            [
+              145.6831,
+              -37.8136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Frankston",
+        "risk_score": 3.6,
+        "risk_level": "Low",
+        "expenditure": 3061757,
+        "expenditure_per_capita": 15,
+        "venue_density": 1.3,
+        "seifa_score": 866,
+        "population": 200944,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Lower socioeconomic area"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              144.9631,
+              -37.9636
+            ],
+            [
+              145.0631,
+              -37.9636
+            ],
+            [
+              145.0631,
+              -37.8436
+            ],
+            [
+              144.9631,
+              -37.8436
+            ],
+            [
+              144.9631,
+              -37.9636
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Mornington Peninsula",
+        "risk_score": 3.5,
+        "risk_level": "Low",
+        "expenditure": 2149942,
+        "expenditure_per_capita": 14,
+        "venue_density": 1.0,
+        "seifa_score": 851,
+        "population": 158272,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Lower socioeconomic area"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.0831,
+              -37.9636
+            ],
+            [
+              145.1831,
+              -37.9636
+            ],
+            [
+              145.1831,
+              -37.8436
+            ],
+            [
+              145.0831,
+              -37.8436
+            ],
+            [
+              145.0831,
+              -37.9636
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Casey",
+        "risk_score": 3.2,
+        "risk_level": "Low",
+        "expenditure": 2672621,
+        "expenditure_per_capita": 18,
+        "venue_density": 1.1,
+        "seifa_score": 933,
+        "population": 145017,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Lower socioeconomic area"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.2031,
+              -37.9636
+            ],
+            [
+              145.3031,
+              -37.9636
+            ],
+            [
+              145.3031,
+              -37.8436
+            ],
+            [
+              145.2031,
+              -37.8436
+            ],
+            [
+              145.2031,
+              -37.9636
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Cardinia",
+        "risk_score": 2.0,
+        "risk_level": "Very Low",
+        "expenditure": 2648533,
+        "expenditure_per_capita": 17,
+        "venue_density": 1.0,
+        "seifa_score": 1074,
+        "population": 151564,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Stable risk profile"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.3231,
+              -37.9636
+            ],
+            [
+              145.4231,
+              -37.9636
+            ],
+            [
+              145.4231,
+              -37.8436
+            ],
+            [
+              145.3231,
+              -37.8436
+            ],
+            [
+              145.3231,
+              -37.9636
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Greater Dandenong",
+        "risk_score": 3.5,
+        "risk_level": "Low",
+        "expenditure": 3347919,
+        "expenditure_per_capita": 21,
+        "venue_density": 1.3,
+        "seifa_score": 910,
+        "population": 160913,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Lower socioeconomic area"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.4431,
+              -37.9636
+            ],
+            [
+              145.54309999999998,
+              -37.9636
+            ],
+            [
+              145.54309999999998,
+              -37.8436
+            ],
+            [
+              145.4431,
+              -37.8436
+            ],
+            [
+              145.4431,
+              -37.9636
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Monash",
+        "risk_score": 1.8,
+        "risk_level": "Very Low",
+        "expenditure": 2335765,
+        "expenditure_per_capita": 15,
+        "venue_density": 0.8,
+        "seifa_score": 1076,
+        "population": 154578,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Stable risk profile"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.5631,
+              -37.9636
+            ],
+            [
+              145.6631,
+              -37.9636
+            ],
+            [
+              145.6631,
+              -37.8436
+            ],
+            [
+              145.5631,
+              -37.8436
+            ],
+            [
+              145.5631,
+              -37.9636
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Whitehorse",
+        "risk_score": 2.3,
+        "risk_level": "Low",
+        "expenditure": 1888101,
+        "expenditure_per_capita": 22,
+        "venue_density": 1.6,
+        "seifa_score": 1091,
+        "population": 87392,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Stable risk profile"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.6831,
+              -37.9636
+            ],
+            [
+              145.7831,
+              -37.9636
+            ],
+            [
+              145.7831,
+              -37.8436
+            ],
+            [
+              145.6831,
+              -37.8436
+            ],
+            [
+              145.6831,
+              -37.9636
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Boroondara",
+        "risk_score": 1.0,
+        "risk_level": "Very Low",
+        "expenditure": 1329610,
+        "expenditure_per_capita": 10,
+        "venue_density": 0.7,
+        "seifa_score": 1183,
+        "population": 127869,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "High socioeconomic area"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              144.9631,
+              -38.1136
+            ],
+            [
+              145.0631,
+              -38.1136
+            ],
+            [
+              145.0631,
+              -37.9936
+            ],
+            [
+              144.9631,
+              -37.9936
+            ],
+            [
+              144.9631,
+              -38.1136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Manningham",
+        "risk_score": 1.7,
+        "risk_level": "Very Low",
+        "expenditure": 1652792,
+        "expenditure_per_capita": 9,
+        "venue_density": 0.7,
+        "seifa_score": 1050,
+        "population": 193474,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Stable risk profile"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.0831,
+              -38.1136
+            ],
+            [
+              145.1831,
+              -38.1136
+            ],
+            [
+              145.1831,
+              -37.9936
+            ],
+            [
+              145.0831,
+              -37.9936
+            ],
+            [
+              145.0831,
+              -38.1136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Darebin",
+        "risk_score": 4.5,
+        "risk_level": "Medium",
+        "expenditure": 2139504,
+        "expenditure_per_capita": 33,
+        "venue_density": 2.6,
+        "seifa_score": 928,
+        "population": 64453,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Lower socioeconomic area"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.2031,
+              -38.1136
+            ],
+            [
+              145.3031,
+              -38.1136
+            ],
+            [
+              145.3031,
+              -37.9936
+            ],
+            [
+              145.2031,
+              -37.9936
+            ],
+            [
+              145.2031,
+              -38.1136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Banyule",
+        "risk_score": 2.9,
+        "risk_level": "Low",
+        "expenditure": 1651845,
+        "expenditure_per_capita": 13,
+        "venue_density": 1.1,
+        "seifa_score": 931,
+        "population": 130438,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Lower socioeconomic area"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.3231,
+              -38.1136
+            ],
+            [
+              145.4231,
+              -38.1136
+            ],
+            [
+              145.4231,
+              -37.9936
+            ],
+            [
+              145.3231,
+              -37.9936
+            ],
+            [
+              145.3231,
+              -38.1136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Nillumbik",
+        "risk_score": 8.1,
+        "risk_level": "Very High",
+        "expenditure": 2141573,
+        "expenditure_per_capita": 107,
+        "venue_density": 6.0,
+        "seifa_score": 903,
+        "population": 20000,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "High per-capita spending; High venue concentration"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.4431,
+              -38.1136
+            ],
+            [
+              145.54309999999998,
+              -38.1136
+            ],
+            [
+              145.54309999999998,
+              -37.9936
+            ],
+            [
+              145.4431,
+              -37.9936
+            ],
+            [
+              145.4431,
+              -38.1136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Whittlesea",
+        "risk_score": 6.1,
+        "risk_level": "High",
+        "expenditure": 2073740,
+        "expenditure_per_capita": 63,
+        "venue_density": 4.1,
+        "seifa_score": 964,
+        "population": 32889,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "High per-capita spending; High venue concentration"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.5631,
+              -38.1136
+            ],
+            [
+              145.6631,
+              -38.1136
+            ],
+            [
+              145.6631,
+              -37.9936
+            ],
+            [
+              145.5631,
+              -37.9936
+            ],
+            [
+              145.5631,
+              -38.1136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Mitchell",
+        "risk_score": 3.0,
+        "risk_level": "Low",
+        "expenditure": 1853840,
+        "expenditure_per_capita": 10,
+        "venue_density": 0.6,
+        "seifa_score": 886,
+        "population": 177319,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Lower socioeconomic area"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.6831,
+              -38.1136
+            ],
+            [
+              145.7831,
+              -38.1136
+            ],
+            [
+              145.7831,
+              -37.9936
+            ],
+            [
+              145.6831,
+              -37.9936
+            ],
+            [
+              145.6831,
+              -38.1136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Greater Geelong",
+        "risk_score": 3.1,
+        "risk_level": "Low",
+        "expenditure": 1997045,
+        "expenditure_per_capita": 19,
+        "venue_density": 1.3,
+        "seifa_score": 952,
+        "population": 107053,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Stable risk profile"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              144.9631,
+              -38.263600000000004
+            ],
+            [
+              145.0631,
+              -38.263600000000004
+            ],
+            [
+              145.0631,
+              -38.143600000000006
+            ],
+            [
+              144.9631,
+              -38.143600000000006
+            ],
+            [
+              144.9631,
+              -38.263600000000004
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Surf Coast",
+        "risk_score": 1.8,
+        "risk_level": "Very Low",
+        "expenditure": 1880669,
+        "expenditure_per_capita": 12,
+        "venue_density": 1.0,
+        "seifa_score": 1064,
+        "population": 153747,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Stable risk profile"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.0831,
+              -38.263600000000004
+            ],
+            [
+              145.1831,
+              -38.263600000000004
+            ],
+            [
+              145.1831,
+              -38.143600000000006
+            ],
+            [
+              145.0831,
+              -38.143600000000006
+            ],
+            [
+              145.0831,
+              -38.263600000000004
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Ballarat",
+        "risk_score": 4.2,
+        "risk_level": "Medium",
+        "expenditure": 1661478,
+        "expenditure_per_capita": 23,
+        "venue_density": 2.1,
+        "seifa_score": 879,
+        "population": 72827,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Lower socioeconomic area"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.2031,
+              -38.263600000000004
+            ],
+            [
+              145.3031,
+              -38.263600000000004
+            ],
+            [
+              145.3031,
+              -38.143600000000006
+            ],
+            [
+              145.2031,
+              -38.143600000000006
+            ],
+            [
+              145.2031,
+              -38.263600000000004
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Bendigo",
+        "risk_score": 3.1,
+        "risk_level": "Low",
+        "expenditure": 1605155,
+        "expenditure_per_capita": 19,
+        "venue_density": 1.6,
+        "seifa_score": 971,
+        "population": 83336,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Stable risk profile"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.3231,
+              -38.263600000000004
+            ],
+            [
+              145.4231,
+              -38.263600000000004
+            ],
+            [
+              145.4231,
+              -38.143600000000006
+            ],
+            [
+              145.3231,
+              -38.143600000000006
+            ],
+            [
+              145.3231,
+              -38.263600000000004
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Latrobe",
+        "risk_score": 3.2,
+        "risk_level": "Low",
+        "expenditure": 1875158,
+        "expenditure_per_capita": 23,
+        "venue_density": 1.8,
+        "seifa_score": 990,
+        "population": 80990,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Stable risk profile"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.4431,
+              -38.263600000000004
+            ],
+            [
+              145.54309999999998,
+              -38.263600000000004
+            ],
+            [
+              145.54309999999998,
+              -38.143600000000006
+            ],
+            [
+              145.4431,
+              -38.143600000000006
+            ],
+            [
+              145.4431,
+              -38.263600000000004
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Wellington",
+        "risk_score": 2.0,
+        "risk_level": "Very Low",
+        "expenditure": 1896078,
+        "expenditure_per_capita": 14,
+        "venue_density": 1.1,
+        "seifa_score": 1065,
+        "population": 131429,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Stable risk profile"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.5631,
+              -38.263600000000004
+            ],
+            [
+              145.6631,
+              -38.263600000000004
+            ],
+            [
+              145.6631,
+              -38.143600000000006
+            ],
+            [
+              145.5631,
+              -38.143600000000006
+            ],
+            [
+              145.5631,
+              -38.263600000000004
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "lga_name": "Mildura",
+        "risk_score": 2.7,
+        "risk_level": "Low",
+        "expenditure": 1472909,
+        "expenditure_per_capita": 17,
+        "venue_density": 1.4,
+        "seifa_score": 1003,
+        "population": 84297,
+        "expenditure_growth": 0.0,
+        "trend": "stable",
+        "insights": "Stable risk profile"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.6831,
+              -38.263600000000004
+            ],
+            [
+              145.7831,
+              -38.263600000000004
+            ],
+            [
+              145.7831,
+              -38.143600000000006
+            ],
+            [
+              145.6831,
+              -38.143600000000006
+            ],
+            [
+              145.6831,
+              -38.263600000000004
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
